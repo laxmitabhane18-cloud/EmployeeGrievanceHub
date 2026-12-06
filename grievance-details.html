@@ -470,7 +470,7 @@
         }
 
         try {
-            const response = await fetch("http://localhost:5001/api/complaints", {
+            const response = await fetch("https://employeegrievancehub-api.onrender.com/api/complaints", {
                 headers: {
                     Authorization: "Bearer " + token
                 }
@@ -546,7 +546,7 @@
 
         try {
             const response = await fetch(
-                "http://localhost:5001/api/complaints/" + currentGrievance._id + "/status",
+                "https://employeegrievancehub-api.onrender.com/api/complaints/" + currentGrievance._id + "/status",
                 {
                     method: "PUT",
                     headers: {

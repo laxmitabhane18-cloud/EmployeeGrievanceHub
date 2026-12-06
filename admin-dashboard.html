@@ -577,7 +577,7 @@
         }
         async function loadDashboardStats() {
     try {
-        const response = await fetch("http://localhost:5001/api/complaints", {
+        const response = await fetch("https://employeegrievancehub-api.onrender.com/api/complaints", {
     headers: {
 Authorization: "Bearer " + localStorage.getItem("token")
     }
@@ -612,7 +612,7 @@ async function loadRecentGrievances() {
     const table = document.getElementById("complaintsTable");
 
     try {
-        const response = await fetch("http://localhost:5001/api/complaints", {
+        const response = await fetch("https://employeegrievancehub-api.onrender.com/api/complaints", {
     headers: {
         Authorization: "Bearer " + localStorage.getItem("token")
     }
@@ -671,7 +671,7 @@ statusButton.onclick = async () => {
 
     try {
         const response = await fetch(
-            `http://localhost:5001/api/complaints/${complaint._id}/status`,
+            `https://employeegrievancehub-api.onrender.com/api/complaints/${complaint._id}/status`,
             {
                 method: "PUT",
                 headers: {

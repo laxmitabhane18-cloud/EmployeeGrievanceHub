@@ -13,7 +13,7 @@ function viewAll() {
 }
 async function loadEmployeeStats() {
     try {
-        const response = await fetch("http://localhost:5001/api/complaints", {
+        const response = await fetch("https://employeegrievancehub-api.onrender.com/api/complaints", {
             headers: {
                 Authorization: "Bearer " + localStorage.getItem("token")
             }

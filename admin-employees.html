@@ -54,7 +54,7 @@
         const list = document.getElementById("employeeList");
 
         try {
-            const response = await fetch("http://localhost:5001/api/employees", {
+            const response = await fetch("https://employeegrievancehub-api.onrender.com/api/employees", {
                 headers: {
                     Authorization: "Bearer " + localStorage.getItem("token")
                 }
