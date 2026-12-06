@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Submit Grievance</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+             <span>
+                Employee<br>
+                <b>Grievance Hub</b>
+            </span>
+        </div>
+
+
+        <nav>
+
+            <a href="dashboard.html">
+                🏠
+                Dashboard
+            </a>
+
+            <a href="submit-grievance.html" class="active">
+                📝
+                Submit Grievance
+            </a>
+
+            <a href="my-grievance.html">
+                📋
+                My Grievances
+            </a>
+
+            <a href="notification.html">
+                🔔
+                Notifications
+            </a>
+
+            <a href="profile.html">
+                👤
+                Profile
+            </a>
+
+            <a href="setting.html">
+                ⚙️
+                Settings
+            </a>
+
+        </nav>
+
+
+        <a href="index.html" class="logout">
+            🚪 Logout
+        </a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+
+        <!-- HEADER -->
+
+        <header>
+
+            <div>
+
+                <h1>
+                    Submit a Grievance 📝
+                </h1>
+
+                <p>
+                    Tell us about your concern. Your voice matters.
+                </p>
+
+            </div>
+
+
+            <div class="profile">
+
+                <div class="notification">
+                    🔔
+                    <span>2</span>
+                </div>
+
+                <div class="avatar">
+                    👩
+                </div>
+
+                <div>
+
+                    <strong>Employee</strong>
+
+                    <small>
+                        EMP001
+                    </small>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- FORM CARD -->
+
+        <section class="form-card">
+
+
+            <div class="form-heading">
+
+                <h2>
+                    Grievance Details
+                </h2>
+
+                <p>
+                    Please provide accurate information about your grievance.
+                </p>
+
+            </div>
+
+
+            <!-- SUBJECT -->
+
+            <div class="form-group">
+
+                <label>
+                    Grievance Subject
+                    <span>*</span>
+                </label>
+
+                <input
+                    type="text"
+                    id="subject"
+                    placeholder="Enter the subject of your grievance">
+
+            </div>
+
+
+            <!-- CATEGORY -->
+
+            <div class="form-group">
+
+                <label>
+                    Category
+                    <span>*</span>
+                </label>
+
+                <select id="category">
+
+                    
+
+                    <option>
+                        Workplace / Environment
+                    </option>
+
+                    <option>
+                        Salary & Benefits
+                    </option>
+
+                    <option>
+                        Leave & Attendance
+                    </option>
+
+                    <option>
+                        Workload
+                    </option>
+
+                    <option>
+                        Management
+                    </option>
+
+                    <option>
+                        Harassment / Discrimination
+                    </option>
+
+                    <option>
+                        IT / Technical
+                    </option>
+
+                    <option>
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="form-group">
+
+                <label>
+                    Description
+                    <span>*</span>
+                </label>
+
+                <textarea
+                    id="description"
+                    rows="7"
+                    placeholder="Describe your grievance in detail..."></textarea>
+
+            </div> 
+
+            <div class="form-group">
+                <label for="priority">Grievance Priority</label>
+                <select id="priority" name="priority" required>
+                   
+                   <option value="High">High</option>
+                   <option value="Medium">Medium</option>
+                   <option value="Low">Low</option>
+                </select>
+            </div>
+            <!-- IDENTITY PRIVACY -->
+
+<div class="form-group">
+    <label for="identityPrivacy">
+        Identity Privacy
+    </label>
+
+    <select id="identityPrivacy">
+        <option value="true">
+            Keep My Identity Confidential
+        </option>
+
+        <option value="false">
+            Show My Identity
+        </option>
+    </select>
+
+    <small class="help-text">
+        Choose whether HR/Admin can see your identity.
+    </small>
+</div>
+
+
+            <!-- ATTACHMENT -->
+
+            <div class="form-group">
+
+                <label>
+                    Attachment
+                </label>
+
+                <input
+                    type="file"
+                    id="attachment">
+
+                <small class="help-text">
+                    You can attach screenshots or supporting documents.
+                </small>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="form-buttons">
+
+                <button
+                    type="button"
+                    class="cancel-button"
+                    onclick="goBack()">
+
+                    Cancel
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="submit-button"
+                    onclick="submitForm()">
+
+                    Submit Grievance →
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script>
+    function goBack() {
+        window.location.href = "dashboard.html";
+    }
+
+    async function submitForm() {
+        const subject = document.getElementById("subject").value.trim();
+        const category = document.getElementById("category").value;
+        const description = document.getElementById("description").value.trim();
+        const priority = document.getElementById("priority").value;
+        const isConfidential = document.getElementById("identityPrivacy").value === "true";
+
+        if (!subject || !category || !description || !priority) {
+            alert("Please fill all required fields.");
+            return;
+        }
+
+        try {
+            const response = await fetch("http://localhost:5001/api/complaints", {
+                method: "POST",
+                headers: {
+    "Content-Type": "application/json",
+    "Authorization": "Bearer " + localStorage.getItem("token")
+},
+                body: JSON.stringify({
+    employeeName: "EMP001",
+    subject: subject,
+    description: description,
+    category: category,
+    priority: priority,
+    isConfidential
+})
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                alert("Your grievance has been submitted successfully!");
+                window.location.href = "dashboard.html";
+            } else {
+                alert(data.message || "Failed to submit grievance.");
+            }
+
+        } catch (error) {
+            console.error(error);
+            alert("Cannot connect to backend. Check if server is running.");
+        }
+    }
+</script>
+
+</body>
+
+</html>

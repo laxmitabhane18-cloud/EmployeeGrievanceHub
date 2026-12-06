@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resolved Grievances</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 240px;
+            background: #172554;
+            color: white;
+            min-height: 100vh;
+            padding: 25px 15px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .logo h2 {
+            font-size: 20px;
+        }
+
+        .logo p {
+            font-size: 12px;
+            color: #aeb8ca;
+            margin-top: 5px;
+        }
+
+        .menu a {
+            display: block;
+            color: #dbe2ef;
+            text-decoration: none;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #2563eb;
+        }
+
+        /* Main */
+        .main {
+            flex: 1;
+            padding: 35px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: #1f2937;
+        }
+
+        .header p {
+            color: #6b7280;
+            margin-top: 6px;
+        }
+
+        .count-box {
+            background: #e8f7ee;
+            color: #21834b;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+
+        /* Cards */
+        .grievance-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 18px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.06);
+        }
+
+        .top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .grievance-id {
+            color: #4f46e5;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .status {
+            background: #e8f7ee;
+            color: #21834b;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .grievance-card h2 {
+            color: #1f2937;
+            font-size: 19px;
+            margin-bottom: 15px;
+        }
+
+        .details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .details strong {
+            color: #374151;
+        }
+
+        .description {
+            color: #4b5563;
+            line-height: 1.6;
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+        }
+
+        .action-btn {
+            background: #4f46e5;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .action-btn:hover {
+            background: #3730a3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+    <div class="logo">
+            <h2>🏢</h2>
+            <h2>Grievance Hub</h2>
+            <p>HR / Admin Panel</p>
+        </div>
+
+        <div class="menu">
+
+            <a href="admin-dashboard.html">
+                🏠 Dashboard
+            </a>
+
+            <a href="all-grievance.html">
+                📋 All Grievances
+            </a>
+
+            <a href="pending-grievance.html">
+                ⏳ Pending
+            </a>
+
+            <a href="in-progress.html">
+                🔄 In Progress
+            </a>
+
+            <a href="resolved.html" class="active">
+                ✅ Resolved
+            </a>
+
+            <a href="admin-employees.html">
+                👥 Employees
+            </a>
+
+            <a href="reports.html">
+                📊 Reports
+            </a>
+
+            <a href="admin-settings.html">
+                ⚙️ Settings
+            </a>
+
+            <a href="index.html">
+                🚪 Logout
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <div class="header">
+
+            <div>
+                <h1>Resolved Grievances ✅</h1>
+                <p>Grievances successfully resolved by HR/Admin</p>
+            </div>
+
+            <div class="count-box">
+                2 Resolved
+            </div>
+
+        </div>
+    </div>
+
+<div id="resolvedGrievances">
+    <p>Loading resolved grievances...</p>
+</div>
+        
+
+    <script>
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function(char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[char];
+        });
+    }
+
+    async function loadResolvedGrievances() {
+        const container = document.getElementById("resolvedGrievances");
+        const countBox = document.querySelector(".count-box");
+        const token = localStorage.getItem("token");
+
+        try {
+            const response = await fetch("http://localhost:5001/api/complaints", {
+                headers: {
+                    Authorization: "Bearer " + token
+                }
+            });
+
+            if (!response.ok) throw new Error("Unable to load grievances");
+
+            const complaints = await response.json();
+
+            const filtered = complaints.filter(item =>
+                (item.status || "").toLowerCase() === "resolved"
+            );
+
+            countBox.textContent = filtered.length + " Resolved";
+
+            if (filtered.length === 0) {
+                container.innerHTML = "<p>No resolved grievances found.</p>";
+                return;
+            }
+
+            container.innerHTML = filtered.map(item => {
+                const dateValue = item.updatedAt || item.createdAt || item.date || item.submittedAt;
+                const date = dateValue
+                    ? new Date(dateValue).toLocaleDateString("en-IN")
+                    : "N/A";
+
+                return `
+                    <div class="grievance-card">
+                        <div class="top-row">
+                            <span class="grievance-id">
+                                #${escapeHTML(item._id.slice(-6).toUpperCase())}
+                            </span>
+                            <span class="status">Resolved</span>
+                        </div>
+
+                        <h2>${escapeHTML(item.subject || "Untitled Grievance")}</h2>
+
+                        <div class="details">
+                            <span><strong>Employee:</strong> ${escapeHTML(item.employeeName || "Employee")}</span>
+                            <span><strong>Category:</strong> ${escapeHTML(item.category || "N/A")}</span>
+                            <span><strong>Priority:</strong> ${escapeHTML(item.priority || "N/A")}</span>
+                            <span><strong>Resolved Date:</strong> ${escapeHTML(date)}</span>
+                        </div>
+
+                        <div class="description">
+                            ${escapeHTML(item.description || "No description available.")}
+                        </div>
+
+                        <button class="action-btn"
+                            onclick="viewGrievance('${escapeHTML(item._id)}')">
+                            View Grievance
+                        </button>
+                    </div>
+                `;
+            }).join("");
+
+        } catch (error) {
+            console.error(error);
+            container.innerHTML = "<p>Unable to load grievances. Check backend.</p>";
+        }
+    }
+
+    function viewGrievance(id) {
+        window.location.href = "grievance-details.html?id=" + encodeURIComponent(id);
+    }
+
+    loadResolvedGrievances();
+</script>
+
+</body>
+
+</html>

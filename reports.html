@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Grievance Hub</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 240px;
+            background: #172554;
+            color: white;
+            min-height: 100vh;
+            padding: 25px 15px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .logo h2 {
+            font-size: 20px;
+        }
+
+        .logo p {
+            font-size: 12px;
+            color: #aeb8ca;
+            margin-top: 5px;
+        }
+
+        .menu a {
+            display: block;
+            color: #dbe2ef;
+            text-decoration: none;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #2563eb;
+        }
+
+        /* Main */
+        .main {
+            flex: 1;
+            padding: 35px;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #1f2937;
+            font-size: 28px;
+        }
+
+        .header p {
+            color: #6b7280;
+            margin-top: 6px;
+        }
+
+        /* Summary Cards */
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 14px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.06);
+        }
+
+        .card h3 {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 12px;
+        }
+
+        .number {
+            font-size: 30px;
+            font-weight: bold;
+            color: #1f2937;
+        }
+
+        /* Report Sections */
+        .report-section {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.06);
+            margin-bottom: 25px;
+        }
+
+        .report-section h2 {
+            color: #1f2937;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            background: #f8fafc;
+            padding: 14px;
+            color: #374151;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #e5e7eb;
+            color: #4b5563;
+            font-size: 14px;
+        }
+
+        .status {
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .pending {
+            background: #fff4d6;
+            color: #9a6700;
+        }
+
+        .progress {
+            background: #e4efff;
+            color: #2563eb;
+        }
+
+        .resolved {
+            background: #e5f7ec;
+            color: #21834b;
+        }
+
+        /* Category Bars */
+        .category {
+            margin-bottom: 18px;
+        }
+
+        .category-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 7px;
+            color: #374151;
+            font-size: 14px;
+        }
+
+        .bar {
+            height: 10px;
+            background: #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: #4f46e5;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 900px) {
+            .summary {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+        <div class="logo">
+            <h2>🏢</h2>
+            <h2>Grievance Hub</h2>
+            <p>HR / Admin Panel</p>
+        </div>
+
+        <div class="menu">
+
+            <a href="admin-dashboard.html">
+                🏠 Dashboard
+            </a>
+
+            <a href="all-grievance.html">
+                📋 All Grievances
+            </a>
+
+            <a href="pending-grievance.html">
+                ⏳ Pending
+            </a>
+
+            <a href="in-progress.html">
+                🔄 In Progress
+            </a>
+
+            <a href="resolved.html">
+                ✅ Resolved
+            </a>
+
+            <a href="admin-employees.html">
+                👥 Employees
+            </a>
+
+            <a href="reports.html" class="active">
+                📊 Reports
+            </a>
+
+            <a href="admin-settings.html">
+                ⚙️ Settings
+            </a>
+
+            <a href="index.html">
+                🚪 Logout
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <div class="header">
+            <h1>Reports 📊</h1>
+            <p>View grievance statistics and reports</p>
+        </div>
+
+
+        <!-- Summary -->
+        <div class="summary">
+
+            <div class="card">
+                <h3>Total Grievances</h3>
+                <div class="number" id="totalCount">0</div>
+            </div>
+
+            <div class="card">
+                <h3>Pending</h3>
+                <div class="number" id="pendingCount">0</div>
+            </div>
+
+            <div class="card">
+                <h3>In Progress</h3>
+                <div class="number" id="progressCount">0</div>
+            </div>
+
+            <div class="card">
+                <h3>Resolved</h3>
+                <div class="number" id="resolvedCount">0</div>
+            </div>
+
+        </div>
+
+
+        <!-- Status Report -->
+        <div class="report-section">
+
+            <h2>Grievance Status Report</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Status</th>
+                        <th>Number of Grievances</th>
+                        <th>Percentage</th>
+                    </tr>
+                </thead>
+
+        
+<tbody id="statusReportBody">
+    <tr>
+        <td colspan="3">Loading report...</td>
+    </tr>
+</tbody>
+
+
+            </table>
+
+        </div>
+
+
+        <!-- Category Report -->
+        <div class="report-section">
+
+            <h2>Category-wise Grievances</h2>
+            <div id="categoryReport">
+    <p>Loading category report...</p>
+</div>
+
+            
+        </div>
+
+    </div>
+    <script>
+    async function loadReports() {
+        const token = localStorage.getItem("token");
+
+        try {
+            const response = await fetch("http://localhost:5001/api/complaints", {
+                headers: {
+                    Authorization: "Bearer " + token
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error("Reports load nahi ho paayi");
+            }
+
+            const complaints = await response.json();
+
+            const pending = complaints.filter(item =>
+                (item.status || "Pending").toLowerCase() === "pending"
+            ).length;
+
+            const progress = complaints.filter(item =>
+                (item.status || "").toLowerCase() === "in progress"
+            ).length;
+
+            const resolved = complaints.filter(item =>
+                (item.status || "").toLowerCase() === "resolved"
+            ).length;
+
+            document.getElementById("totalCount").textContent = complaints.length;
+            document.getElementById("pendingCount").textContent = pending;
+            document.getElementById("progressCount").textContent = progress;
+            document.getElementById("resolvedCount").textContent = resolved;
+            const total = complaints.length;
+
+const pendingPercent = total ? Math.round((pending / total) * 100) : 0;
+const progressPercent = total ? Math.round((progress / total) * 100) : 0;
+const resolvedPercent = total ? Math.round((resolved / total) * 100) : 0;
+
+document.getElementById("statusReportBody").innerHTML = `
+    <tr>
+        <td><span class="status pending">Pending</span></td>
+        <td>${pending}</td>
+        <td>${pendingPercent}%</td>
+    </tr>
+    <tr>
+        <td><span class="status progress">In Progress</span></td>
+        <td>${progress}</td>
+        <td>${progressPercent}%</td>
+    </tr>
+    <tr>
+        <td><span class="status resolved">Resolved</span></td>
+        <td>${resolved}</td>
+        <td>${resolvedPercent}%</td>
+    </tr>
+`;
+const categoryCounts = {};
+
+complaints.forEach(item => {
+    const category = item.category || "Other";
+    categoryCounts[category] = (categoryCounts[category] || 0) + 1;
+});
+
+const maxCategoryCount = Math.max(1, ...Object.values(categoryCounts));
+
+function escapeReportText(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+const categoryHTML = Object.entries(categoryCounts).map(([category, count]) => `
+    <div class="category">
+        <div class="category-name">
+            <span>${escapeReportText(category)}</span>
+            <span>${count}</span>
+        </div>
+        <div class="bar">
+            <div class="bar-fill" style="width: ${(count / maxCategoryCount) * 100}%"></div>
+        </div>
+    </div>
+`).join("");
+
+document.getElementById("categoryReport").innerHTML =
+    categoryHTML || "<p>No category data found.</p>";
+
+        } catch (error) {
+            console.error(error);
+            alert("Reports load nahi ho paayi. Backend check karo.");
+        }
+    }
+
+    loadReports();
+</script>
+</body>
+</html>

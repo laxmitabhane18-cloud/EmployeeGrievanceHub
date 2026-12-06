@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grievance Details - Grievance Hub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 250px;
+            background: #172554;
+            color: white;
+            min-height: 100vh;
+            padding: 25px 15px;
+            position: fixed;
+            left: 0;
+            top: 0;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .logo-icon {
+            font-size: 38px;
+        }
+
+        .logo h2 {
+            font-size: 18px;
+            margin-top: 8px;
+        }
+
+        .logo p {
+            font-size: 11px;
+            color: #cbd5e1;
+            margin-top: 5px;
+        }
+
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #dbeafe;
+            padding: 13px 15px;
+            border-radius: 8px;
+            display: flex;
+            gap: 12px;
+            font-size: 14px;
+        }
+
+        .menu a:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        .logout {
+            position: absolute;
+            bottom: 25px;
+            left: 15px;
+            right: 15px;
+        }
+
+        .logout a {
+            text-decoration: none;
+            color: #dbeafe;
+            padding: 13px 15px;
+            display: flex;
+            gap: 12px;
+            border-radius: 8px;
+        }
+
+        .logout a:hover {
+            background: #2563eb;
+        }
+
+        /* MAIN */
+        .main-content {
+            margin-left: 250px;
+            padding: 30px 35px;
+        }
+
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .top-header h1 {
+            color: #1e293b;
+            font-size: 26px;
+        }
+
+        .top-header p {
+            color: #64748b;
+            margin-top: 6px;
+            font-size: 14px;
+        }
+
+        .admin-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+        }
+
+        .admin-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #dbeafe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .admin-profile strong {
+            display: block;
+            color: #1e293b;
+            font-size: 14px;
+        }
+
+        .admin-profile span {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        /* BACK BUTTON */
+        .back-btn {
+            display: inline-block;
+            text-decoration: none;
+            color: #2563eb;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* CARD */
+        .details-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            max-width: 1000px;
+        }
+
+        .grievance-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .grievance-title h2 {
+            color: #1e293b;
+            margin-bottom: 7px;
+        }
+
+        .grievance-id {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .status {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* INFORMATION */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 25px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .info-item strong {
+            display: block;
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .info-item span {
+            color: #334155;
+            font-size: 14px;
+        }
+
+        .high {
+            color: #dc2626 !important;
+            font-weight: 600;
+        }
+
+        /* DESCRIPTION */
+        .section {
+            padding: 25px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .section h3 {
+            color: #1e293b;
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .section p {
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* UPDATE */
+        .update-section {
+            padding-top: 25px;
+        }
+
+        .update-section h3 {
+            color: #1e293b;
+            font-size: 17px;
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #374151;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .form-group select {
+            height: 45px;
+            background: white;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #2563eb;
+        }
+
+        .update-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .update-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .cancel-btn {
+            background: #e2e8f0;
+            color: #334155;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            margin-left: 10px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 850px) {
+            .info-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                width: 200px;
+            }
+
+            .main-content {
+                margin-left: 200px;
+                padding: 20px;
+            }
+
+            .top-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .grievance-title {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">🏢</div>
+            <h2>Grievance Hub</h2>
+            <p>HR / Admin Panel</p>
+        </div>
+
+        <div class="menu">
+
+            <a href="admin-dashboard.html">
+                🏠 Dashboard
+            </a>
+
+            <a href="all-grievances.html">
+                📋 All Grievances
+            </a>
+
+            <a href="pending-grievance.html">
+                ⏳ Pending
+            </a>
+
+            <a href="in-progress.html">
+                🔄 In Progress
+            </a>
+
+            <a href="resolved.html">
+                ✅ Resolved
+            </a>
+
+            <a href="admin-employees.html">
+                👥 Employees
+            </a>
+
+            <a href="reports.html">
+                📊 Reports
+            </a>
+
+            <a href="setting.html">
+                ⚙️ Settings
+            </a>
+
+        </div>
+
+        <div class="logout">
+            <a href="index.html">
+                🚪 Logout
+            </a>
+        </div>
+
+    </div>
+
+
+    <!-- MAIN -->
+    <div class="main-content">
+
+        <div class="top-header">
+
+            <div>
+                <h1>Grievance Details 📋</h1>
+                <p>Review and manage employee grievance.</p>
+            </div>
+
+            <div class="admin-profile">
+
+                <div class="admin-avatar">
+                    👤
+                </div>
+
+                <div>
+                    <strong>HR Admin</strong>
+                    <span>Administrator</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <a href="pending-grievance.html" class="back-btn">
+            ← Back to Pending
+        </a>
+
+
+        <!-- DETAILS CARD -->
+        <div class="details-card" id="detailsCard">
+    <p>Loading grievance details...</p>
+</div>
+
+    </div>
+
+
+    <script>
+    let currentGrievance = null;
+
+    function escapeHTML(value) {
+        return String(value ?? "").replace(/[&<>"']/g, function(char) {
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[char];
+        });
+    }
+
+    async function loadGrievance() {
+        const card = document.getElementById("detailsCard");
+        const token = localStorage.getItem("token");
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get("id");
+
+        if (!token || !id) {
+            card.innerHTML = "<p>Grievance ID missing. Please open a grievance from the list.</p>";
+            return;
+        }
+
+        try {
+            const response = await fetch("http://localhost:5001/api/complaints", {
+                headers: {
+                    Authorization: "Bearer " + token
+                }
+            });
+
+            if (!response.ok) throw new Error("Could not load grievances");
+
+            const complaints = await response.json();
+            currentGrievance = complaints.find(item => item._id === id);
+
+            if (!currentGrievance) {
+                card.innerHTML = "<p>Grievance not found.</p>";
+                return;
+            }
+
+            const item = currentGrievance;
+            const dateValue = item.createdAt || item.date || item.submittedAt;
+            const date = dateValue
+                ? new Date(dateValue).toLocaleDateString("en-IN")
+                : "N/A";
+
+            card.innerHTML = `
+                <div class="grievance-title">
+                    <div>
+                        <h2>${escapeHTML(item.subject || "Untitled Grievance")}</h2>
+                        <span class="grievance-id">
+                            Grievance ID: #${escapeHTML(item._id.slice(-6).toUpperCase())}
+                        </span>
+                    </div>
+                    <span class="status">${escapeHTML(item.status || "Pending")}</span>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-item"><strong>Employee Name</strong><span>${escapeHTML(item.employeeName || "Employee")}</span></div>
+                    <div class="info-item"><strong>Category</strong><span>${escapeHTML(item.category || "N/A")}</span></div>
+                    <div class="info-item"><strong>Priority</strong><span>${escapeHTML(item.priority || "N/A")}</span></div>
+                    <div class="info-item"><strong>Submitted Date</strong><span>${escapeHTML(date)}</span></div>
+                </div>
+
+                <div class="section">
+                    <h3>Grievance Description</h3>
+                    <p>${escapeHTML(item.description || "No description available.")}</p>
+                </div>
+
+                <div class="update-section">
+                    <h3>HR / Admin Action</h3>
+                    <div class="form-group">
+                        <label for="status">Update Status</label>
+                        <select id="status">
+                            <option value="Pending">Pending</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Resolved">Resolved</option>
+                        </select>
+                    </div>
+                    <button class="update-btn" onclick="updateGrievance()">Update Grievance</button>
+                    <button class="cancel-btn" onclick="goBack()">← Back</button>
+                </div>
+            `;
+
+            document.getElementById("status").value = item.status || "Pending";
+
+        } catch (error) {
+            console.error(error);
+            card.innerHTML = "<p>Unable to load grievance. Check the backend.</p>";
+        }
+    }
+
+    async function updateGrievance() {
+        if (!currentGrievance) return;
+
+        const status = document.getElementById("status").value;
+        const token = localStorage.getItem("token");
+
+        try {
+            const response = await fetch(
+                "http://localhost:5001/api/complaints/" + currentGrievance._id + "/status",
+                {
+                    method: "PUT",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: "Bearer " + token
+                    },
+                    body: JSON.stringify({ status: status })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Update failed");
+            }
+
+            alert("Grievance status updated successfully!");
+            loadGrievance();
+
+        } catch (error) {
+            alert(error.message);
+        }
+    }
+
+    function goBack() {
+        window.location.href = "pending-grievance.html";
+    }
+
+    loadGrievance();
+</script>
+
+</body>
+</html>

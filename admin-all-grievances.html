@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Grievances - Admin</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <main style="padding: 30px;">
+        <h1>📋 All Employee Grievances</h1>
+
+        <p>View all submitted employee complaints.</p>
+
+        <a href="admin-dashboard.html">
+            ← Back to Admin Dashboard
+        </a>
+
+        <hr>
+
+        <div id="grievanceList">
+            Loading grievances...
+        </div>
+    </main>
+
+    <script>
+        if (
+            !localStorage.getItem("token") ||
+            localStorage.getItem("role") !== "admin"
+        ) {
+            window.location.replace("index.html");
+        } else {
+            loadAllGrievances();
+        }
+
+        async function loadAllGrievances() {
+            const list = document.getElementById("grievanceList");
+
+            try {
+                const response = await fetch(
+                    "http://localhost:5001/api/complaints",
+                    {
+                        headers: {
+                            Authorization: "Bearer " +
+                                localStorage.getItem("token")
+                        }
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Failed to load grievances");
+                }
+
+                const complaints = await response.json();
+                const selectedStatus = new URLSearchParams(window.location.search).get("status");
+
+const filteredComplaints = selectedStatus === "Pending"
+    ? complaints.filter(c => c.status === "Pending")
+    : complaints;
+                list.innerHTML = "";
+
+                if (filteredComplaints.length === 0) {
+    list.textContent = "No grievances found for this filter.";
+    return;
+}
+
+                filteredComplaints.forEach(complaint => {
+                    const card = document.createElement("div");
+
+                    card.style.padding = "15px";
+                    card.style.marginTop = "15px";
+                    card.style.border = "1px solid #ddd";
+                    card.style.borderRadius = "10px";
+
+                    const heading = document.createElement("h3");
+                    heading.textContent = complaint.subject;
+
+                    const employee = document.createElement("p");
+                    employee.textContent =
+                        "Employee: " + complaint.employeeName;
+
+                    const category = document.createElement("p");
+                    category.textContent =
+                        "Category: " + complaint.category;
+
+                    const status = document.createElement("p");
+                    status.textContent =
+                        "Status: " + complaint.status;
+
+                    card.appendChild(heading);
+                    card.appendChild(employee);
+                    card.appendChild(category);
+                    card.appendChild(status);
+
+                    list.appendChild(card);
+                });
+
+            } catch (error) {
+                console.error(error);
+                list.textContent = "Error loading grievances.";
+            }
+        }
+    </script>
+
+</body>
+</html>

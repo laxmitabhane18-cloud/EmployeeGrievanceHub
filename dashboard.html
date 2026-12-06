@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Dashboard</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+              <span>Employee<br><b>Grievance Hub</b></span>
+        </div>
+
+        <nav>
+
+            <a href="#" class="active">
+                🏠
+                Dashboard
+            </a>
+
+            <a href="submit-grievance.html">
+                📝
+                Submit Grievance
+            </a>
+
+            <a href="my-grievance.html">
+                📋
+                My Grievances
+            </a>
+
+            <a href="notification.html">
+                🔔
+                Notifications
+            </a>
+
+            <a href="profile.html">
+                👤
+                Profile
+            </a>
+
+            <a href="setting.html">
+                ⚙️
+                Settings
+            </a>
+
+        </nav>
+
+        <a href="index.html" class="logout"
+   onclick="localStorage.removeItem('token'); localStorage.removeItem('role');">
+    🚪 Logout
+</a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+
+        <header>
+
+            <div>
+                <h1>Welcome Back! 👋</h1>
+                <p>Here's what's happening with your grievances.</p>
+            </div>
+
+            <div class="profile">
+
+                <div class="notification">
+                    🔔
+                    <span>2</span>
+                </div>
+
+                <div class="avatar">
+                    👩
+                </div>
+
+                <div>
+                    <strong>Employee</strong>
+                    <small>EMP001</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- STAT CARDS -->
+
+        <section class="cards">
+
+            <div class="card">
+                <div class="card-icon blue">📋</div>
+
+                <div>
+                    <p>Total Grievances</p>
+                    <h2 id="totalCount">0</h2>
+                </div>
+            </div>
+
+
+            <div class="card">
+                <div class="card-icon orange">⏳</div>
+
+                <div>
+                    <p>Pending</p>
+                    <h2 id="pendingCount">0</h2>
+                </div>
+            </div>
+
+
+            <div class="card">
+                <div class="card-icon purple">🔄</div>
+
+                <div>
+                    <p>In Progress</p>
+                    <h2 id="progressCount">0</h2>
+                </div>
+            </div>
+
+
+            <div class="card">
+                <div class="card-icon green">✓</div>
+
+                <div>
+                    <p>Resolved</p>
+                    <h2 id="resolvedCount">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- QUICK ACTION -->
+
+        <section class="quick-section">
+
+            <div>
+                <h2>Need to report an issue?</h2>
+
+                <p>
+                    Your concerns matter. Submit a grievance
+                    and let us help create a better workplace.
+                </p>
+            </div>
+
+            <button onclick="submitGrievance()">
+                + Submit New Grievance
+            </button>
+
+        </section>
+
+
+        <!-- RECENT GRIEVANCES -->
+
+        <section class="recent">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Recent Grievances</h2>
+                    <p>Track your latest submitted grievances.</p>
+                </div>
+
+                <button onclick="window.location.href='my-grievance.html'">
+    View All →
+</button>
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Grievance ID</th>
+                            <th>Subject</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+                    <tbody id="recentGrievancesBody">
+    <tr>
+        <td colspan="5">Loading grievances...</td>
+    </tr>
+</tbody>
+            
+
+                    
+                </table>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <script src="dashboard.js"></script>
+
+
+
+</body>
+
+</html>

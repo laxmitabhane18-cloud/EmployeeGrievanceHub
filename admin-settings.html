@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR/Admin Settings - Employee Grievance Hub</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            display: flex;
+        }
+
+        /* SIDEBAR */
+        
+
+        .sidebar {
+            width: 240px;
+            background: #172554;
+            color: white;
+            min-height: 100vh;
+            padding: 25px 15px;
+            position: fixed;
+            left: 0;
+            top: 0;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .logo-icon {
+            font-size: 38px;
+            margin-bottom: 8px;
+        }
+
+        .logo h2 {
+            font-size: 20px;
+        }
+
+        .logo p {
+            font-size: 12px;
+            color: #aeb8ca;
+            margin-top: 5px;
+        }
+
+        .menu a {
+            display: block;
+            color: #dbe2ef;
+            text-decoration: none;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #2563eb;
+        }
+
+        /* MAIN */
+        .main {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 30px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #172554;
+            font-size: 28px;
+        }
+
+        .header p {
+            color: #6b7280;
+            margin-top: 6px;
+        }
+
+        .admin {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        /* SETTINGS CARD */
+        .settings-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .settings-card h2 {
+            color: #172554;
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .settings-card > p {
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 17px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .setting-row:last-child {
+            border-bottom: none;
+        }
+
+        .setting-info h3 {
+            font-size: 15px;
+            color: #374151;
+            margin-bottom: 5px;
+        }
+
+        .setting-info span {
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        /* TOGGLE */
+        .switch {
+            position: relative;
+            width: 48px;
+            height: 25px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background: #cbd5e1;
+            border-radius: 30px;
+        }
+
+        .slider:before {
+            content: "";
+            position: absolute;
+            height: 19px;
+            width: 19px;
+            left: 3px;
+            top: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        input:checked + .slider {
+            background: #2563eb;
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(23px);
+        }
+
+        /* BUTTONS */
+        .action-btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .action-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .logout-btn {
+            background: #dc2626;
+        }
+
+        .logout-btn:hover {
+            background: #b91c1c;
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                width: 200px;
+            }
+
+            .main {
+                margin-left: 200px;
+                width: calc(100% - 200px);
+                padding: 20px;
+            }
+
+            .setting-row {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <div class="logo">
+            <h2>🏢</h2>
+            <h2>Grievance Hub</h2>
+            <p>HR / Admin Panel</p>
+        </div>
+
+        <div class="menu">
+
+           <a href="admin-dashboard.html">📊 Dashboard</a>
+
+           <a href="all-grievance.html">📋 All Grievances</a>
+
+           <a href="pending-grievance.html">⏳ Pending</a>
+
+           <a href="in-progress.html">🔄 In Progress</a>
+
+           <a href="resolved.html">✅ Resolved</a>
+
+           <a href="admin-employees.html">👥 Employees</a>
+
+           <a href="reports.html">📊 Reports</a>
+
+           <a href="admin-settings.html" class="active">⚙️ Settings</a>
+
+           <a href="index.html">🚪 Logout</a>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <div class="header">
+
+            <div>
+                <h1>Settings ⚙️</h1>
+                <p>Manage your HR/Admin account and preferences.</p>
+            </div>
+
+            <div class="admin">
+                👤 HR Admin
+            </div>
+
+        </div>
+
+
+        <!-- NOTIFICATION SETTINGS -->
+        <div class="settings-card">
+
+            <h2>🔔 Notification Settings</h2>
+
+            <p>Choose which notifications you want to receive.</p>
+
+            <div class="setting-row">
+
+                <div class="setting-info">
+                    <h3>New Grievance Notifications</h3>
+                    <span>Get notified when an employee submits a new grievance.</span>
+                </div>
+
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+
+            </div>
+
+
+            <div class="setting-row">
+
+                <div class="setting-info">
+                    <h3>Pending Grievance Alerts</h3>
+                    <span>Receive alerts for grievances waiting for review.</span>
+                </div>
+
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+
+            </div>
+
+
+            <div class="setting-row">
+
+                <div class="setting-info">
+                    <h3>Email Notifications</h3>
+                    <span>Receive important grievance updates through email.</span>
+                </div>
+
+                <label class="switch">
+                    <input type="checkbox">
+                    <span class="slider"></span>
+                </label>
+
+            </div>
+
+        </div>
+
+
+        <!-- ACCOUNT SETTINGS -->
+        <div class="settings-card">
+
+            <h2>🔐 Account & Security</h2>
+
+            <p>Manage your admin account security.</p>
+
+            <div class="setting-row">
+
+                <div class="setting-info">
+                    <h3>Change Password</h3>
+                    <span>Update your account password.</span>
+                </div>
+
+                <button class="action-btn" onclick="changePassword()">
+                    Change Password
+                </button>
+
+            </div>
+
+
+            <div class="setting-row">
+
+                <div class="setting-info">
+                    <h3>Admin Profile</h3>
+                    <span>View and manage your admin profile.</span>
+                </div>
+
+                <button class="action-btn" onclick="adminProfile()">
+                    View Profile
+                </button>
+
+            </div>
+
+
+            <div class="setting-row">
+
+                <div class="setting-info">
+                    <h3>Logout</h3>
+                    <span>Sign out from the HR/Admin panel.</span>
+                </div>
+
+                <button class="action-btn logout-btn" onclick="logout()">
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        function changePassword() {
+            alert("Change Password feature will be added later.");
+        }
+
+        function adminProfile() {
+            alert("Admin Profile feature will be added later.");
+        }
+
+        function logout() {
+
+            let confirmLogout = confirm(
+                "Are you sure you want to logout?"
+            );
+
+            if (confirmLogout) {
+                window.location.href = "index.html";
+            }
+        }
+
+    </script>
+
+</body>
+</html>

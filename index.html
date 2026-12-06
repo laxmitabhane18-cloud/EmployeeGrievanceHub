@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Grievance Hub</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="page">
+
+        <!-- ================= LEFT SIDE ================= -->
+
+        <div class="left-section">
+
+            <!-- LOGO + TITLE -->
+
+            <div class="brand">
+
+                <h1>
+                    Employee
+                    <br>
+                    <span>Grievance</span> Hub
+                </h1>
+
+                <p>
+                    Your Voice Matters. We're Here to Listen.
+                </p>
+
+            </div>
+
+
+            <!-- FEATURES -->
+
+            <div class="features">
+
+                <div class="feature">
+
+                    <div class="feature-circle">
+                        🛡️
+                    </div>
+
+                    <h3>Raise</h3>
+                    <p>Grievances</p>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="feature-circle">
+                        🔍
+                    </div>
+
+                    <h3>Track</h3>
+                    <p>Progress</p>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="feature-circle">
+                        👥
+                    </div>
+
+                    <h3>Better</h3>
+                    <p>Workplace</p>
+
+                </div>
+
+
+                <div class="feature">
+
+                    <div class="feature-circle">
+                        ♡
+                    </div>
+
+                    <h3>Happier</h3>
+                    <p>Employees</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= GOOGLE IMAGE ================= -->
+
+            <div class="office-image">
+
+                <!--
+                =====================================================
+                IMPORTANT:
+                Paste your GOOGLE IMAGE URL inside src="..."
+                =====================================================
+                -->
+
+                <img
+                    src="https://workplaceinsight.net/wp-content/uploads/2024/03/Flexible-work-report.png"
+                    alt="Employee workplace">
+
+            </div>
+
+
+            <!-- BOTTOM BLUE AREA -->
+
+            <div class="bottom-message">
+
+                <p>
+                    A better workplace<br>
+                    starts with being heard.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= RIGHT SIDE ================= -->
+
+        <div class="right-section">
+
+            <div class="login-card">
+
+
+                <!-- LOGIN AS -->
+
+                <h3 class="login-title">
+                    Login as:
+                </h3>
+
+
+                <div class="login-tabs">
+
+                    <button
+                        id="employeeBtn"
+                        class="tab active"
+                        onclick="selectEmployee()">
+
+                        👤 Employee
+
+                    </button>
+
+
+                    <button
+                        id="adminBtn"
+                        class="tab"
+                        onclick="selectAdmin()">
+
+                        🛡️ HR / Admin
+
+                    </button>
+
+                </div>
+
+
+
+                <!-- WELCOME -->
+
+                <h2>
+                    Welcome Back!
+                </h2>
+
+                <p class="subtitle">
+                    Sign in to access your grievance dashboard
+                </p>
+
+
+
+                <!-- EMPLOYEE ID -->
+
+                <label
+                    id="loginLabel">Employee ID/Email
+                </label>
+
+                <div class="input-box">
+
+                    <span class="input-icon">
+                        ✉️
+                    </span>
+
+                    <input
+                        type="text"
+                        id="email"
+                        placeholder="Employee ID / Email">
+
+                </div>
+
+
+
+                <!-- PASSWORD -->
+
+                <label>
+                    Password
+                </label>
+
+                <div class="input-box">
+
+                    <span class="input-icon">
+                        🔒
+                    </span>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Password">
+
+                    <button
+                        class="eye"
+                        onclick="showPassword()">
+
+                        👁️
+
+                    </button>
+
+                </div>
+
+
+
+                <!-- REMEMBER + FORGOT -->
+
+                <div class="options">
+
+                    <label class="remember">
+
+                        <input type="checkbox">
+
+                        Remember me
+
+                    </label>
+
+
+                    <a href="#">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+
+
+                <!-- LOGIN BUTTON -->
+
+                <button
+                    class="login-button"
+                    onclick="loginUser()">
+
+                    Login
+                    <span>→</span>
+
+                </button>
+
+
+
+                <!-- OR -->
+
+                <div class="or">
+
+                    <span></span>
+
+                    <p>OR</p>
+
+                    <span></span>
+
+                </div>
+
+
+
+                <!-- COMPANY ACCOUNT -->
+
+                <button
+                    class="company-button"
+                    onclick="companyLogin()">
+
+                    <span class="company-logo">
+                        ▦
+                    </span>
+
+                    Login with Company Account
+
+                </button>
+
+
+
+                <!-- REGISTER -->
+
+                <p class="register">
+                   Don't have an account?
+                  <a href="register.html">Register</a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Profile - Employee Grievance Hub</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+
+    <style>
+
+        /* PROFILE PAGE */
+
+        .profile-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .profile-top {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .profile-avatar {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: #e8f2ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+        }
+
+        .profile-top h2 {
+            margin: 0;
+            color: #1f2937;
+        }
+
+        .profile-top p {
+            margin-top: 6px;
+            color: #777;
+        }
+
+        .profile-details {
+            margin-top: 25px;
+        }
+
+        .detail-row {
+            display: flex;
+            padding: 16px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            width: 200px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .detail-value {
+            color: #333;
+        }
+
+        .edit-profile {
+            margin-top: 25px;
+            background: #1769e0;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .edit-profile:hover {
+            background: #1257bb;
+        }
+
+        @media (max-width: 750px) {
+
+            .detail-row {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .detail-label {
+                width: auto;
+            }
+
+            .profile-top {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span>
+               Employee<br>
+               <b>Grievance Hub</b>
+            </span>
+        </div>
+
+        <nav>
+
+            <a href="dashboard.html">
+                🏠
+                Dashboard
+            </a>
+
+            <a href="submit-grievance.html">
+                📝
+                Submit Grievance
+            </a>
+
+            <a href="my-grievance.html">
+                📄
+                My Grievances
+            </a>
+
+            <a href="notification.html">
+                🔔
+                Notifications
+            </a>
+
+            <a href="profile.html" class="active">
+                👤
+                Profile
+            </a>
+
+            <a href="setting.html">
+                ⚙️
+                Settings
+            </a>
+
+        </nav>
+
+        <a href="index.html" class="logout">
+            🚪
+            Logout
+        </a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <header>
+
+            <div>
+                <h1>My Profile 👤</h1>
+
+                <p>
+                    View and manage your employee information.
+                </p>
+            </div>
+
+            <div class="profile">
+
+                <div class="notification-bell">
+                    🔔
+                </div>
+
+                <div>
+                    <strong>Employee</strong>
+                    <small>EMP001</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PROFILE CARD -->
+
+        <section class="profile-card">
+
+            <div class="profile-top">
+
+                <div class="profile-avatar">
+                    👤
+                </div>
+
+                <div>
+                    <h2>Employee</h2>
+                    <p>Employee ID: EMP001</p>
+                </div>
+
+            </div>
+
+
+            <div class="profile-details">
+
+                <div class="detail-row">
+
+                    <div class="detail-label">
+                        Full Name
+                    </div>
+
+                    <div class="detail-value">
+                        Employee
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="detail-label">
+                        Employee ID
+                    </div>
+
+                    <div class="detail-value">
+                        EMP001
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="detail-label">
+                        Email
+                    </div>
+
+                    <div class="detail-value">
+                        employee@company.com
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="detail-label">
+                        Department
+                    </div>
+
+                    <div class="detail-value">
+                        Human Resources
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="detail-label">
+                        Designation
+                    </div>
+
+                    <div class="detail-value">
+                        Employee
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="detail-label">
+                        Phone Number
+                    </div>
+
+                    <div class="detail-value">
+                        +91 XXXXX XXXXX
+                    </div>
+
+                </div>
+
+
+                <div class="detail-row">
+
+                    <div class="detail-label">
+                        Joining Date
+                    </div>
+
+                    <div class="detail-value">
+                        10 January 2025
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <button class="edit-profile" onclick="editProfile()">
+                ✏️ Edit Profile
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <script>
+
+        function editProfile() {
+
+            alert("Profile editing will be connected to the database later.");
+
+        }
+
+    </script>
+
+</body>
+
+</html>

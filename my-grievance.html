@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Grievances</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <span>
+                Employee<br>
+                <b>Grievance Hub</b>
+            </span>
+        </div>
+
+        <nav>
+
+            <a href="dashboard.html">
+                🏠
+                Dashboard
+            </a>
+
+            <a href="submit-grievance.html">
+                📝
+                Submit Grievance
+            </a>
+
+            <a href="my-grievances.html" class="active">
+                📋
+                My Grievances
+            </a>
+
+            <a href="notification.html">
+                🔔
+                Notifications
+            </a>
+
+            <a href="profile.html">
+                👤
+                Profile
+            </a>
+
+            <a href="setting.html">
+                ⚙️
+                Settings
+            </a>
+
+        </nav>
+
+        <a href="index.html" class="logout"
+   onclick="localStorage.removeItem('token'); localStorage.removeItem('role');">
+    🚪 Logout
+</a>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- HEADER -->
+
+        <header>
+
+            <div>
+
+                <h1>
+                    My Grievances 📋
+                </h1>
+
+                <p>
+                    View and track all your submitted grievances.
+                </p>
+
+            </div>
+
+
+            <div class="profile">
+
+                <div class="notification">
+                    🔔
+                    <span>2</span>
+                </div>
+
+                <div class="avatar">
+                    👤
+                </div>
+
+                <div>
+                    <strong>Employee</strong>
+                    <small>EMP001</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- GRIEVANCE LIST -->
+
+        <section class="grievances-section">
+
+            <div class="section-title">
+
+                <div>
+                    <h2>Submitted Grievances</h2>
+                    <p>Track the current status of your complaints.</p>
+                </div>
+
+                <a href="submit-grievance.html"
+                   class="new-grievance-btn">
+                    + New Grievance
+                </a>
+
+            </div>
+
+
+            <!-- GRIEVANCE CARD 1 -->
+
+           <div id="grievanceList"></div>
+        </section>
+
+    </main>
+    <script>
+if (
+    !localStorage.getItem("token") ||
+    localStorage.getItem("role") !== "employee"
+) {
+    window.location.replace("index.html");
+} else {
+    loadGrievances();
+}
+
+async function loadGrievances() {
+    const list = document.getElementById("grievanceList");
+
+    try {
+        const token = localStorage.getItem("token");
+
+const response = await fetch("http://localhost:5001/api/complaints", {
+    headers: {
+        Authorization: `Bearer ${token}`
+    }
+});
+        if (!response.ok) {
+            throw new Error("Failed to load complaints");
+        }
+
+        const complaints = await response.json();
+
+        list.innerHTML = "";
+
+        if (complaints.length === 0) {
+            list.textContent = "No grievances submitted yet.";
+            return;
+        }
+
+        complaints.forEach((complaint) => {
+            const card = document.createElement("div");
+            card.className = "grievance-card";
+
+            const top = document.createElement("div");
+            top.className = "grievance-top";
+
+            const heading = document.createElement("h3");
+            heading.textContent = complaint.subject;
+
+            const status = document.createElement("span");
+            status.className = "status";
+            status.textContent = complaint.status || "Pending";
+
+            const description = document.createElement("p");
+            description.className = "grievance-description";
+            description.textContent = complaint.description;
+
+            const date = document.createElement("p");
+            date.textContent = "Submitted On: " +
+                new Date(complaint.createdAt).toLocaleDateString("en-IN");
+
+            top.appendChild(heading);
+            top.appendChild(status);
+
+            card.appendChild(top);
+            card.appendChild(description);
+            const category = document.createElement("p");
+category.textContent = "Category: " + (complaint.category || "Not specified");
+
+const priority = document.createElement("p");
+priority.textContent = "Priority: " + (complaint.priority || "Not specified");
+
+card.appendChild(category);
+card.appendChild(priority);
+            card.appendChild(date);
+
+            list.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error(error);
+        list.textContent = "Error loading grievances.";
+    }
+}
+
+</script>
+
+</body>
+
+</html

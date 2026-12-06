@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employees - Grievance Hub</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #172554;
+        }
+
+        .employee-card {
+            background: white;
+            padding: 18px;
+            margin-top: 15px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #00000010;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="admin-dashboard.html">← Back to Dashboard</a>
+
+    <h1>👥 Registered Employees</h1>
+
+    <div id="employeeList">
+        Loading employees...
+    </div>
+
+
+    <script>
+    if (
+        !localStorage.getItem("token") ||
+        localStorage.getItem("role") !== "admin"
+    ) {
+        window.location.replace("index.html");
+    } else {
+        loadEmployees();
+    }
+
+    async function loadEmployees() {
+        const list = document.getElementById("employeeList");
+
+        try {
+            const response = await fetch("http://localhost:5001/api/employees", {
+                headers: {
+                    Authorization: "Bearer " + localStorage.getItem("token")
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error("Failed to load employees");
+            }
+
+            const employees = await response.json();
+            list.innerHTML = "";
+
+            if (employees.length === 0) {
+                list.textContent = "No registered employees found.";
+                return;
+            }
+
+            employees.forEach(employee => {
+                const card = document.createElement("div");
+                card.className = "employee-card";
+
+                const name = document.createElement("h3");
+                name.textContent = employee.name;
+
+                const email = document.createElement("p");
+                email.textContent = employee.email;
+
+                card.appendChild(name);
+                name.style.cursor = "pointer";
+
+name.onclick = () => {
+    window.location.href =
+        "admin-employee-grievances.html?name=" +
+        encodeURIComponent(employee.name);
+};
+                card.appendChild(email);
+                list.appendChild(card);
+            });
+        } catch (error) {
+            console.error(error);
+            list.textContent = "Error loading employees.";
+        }
+    }
+</script>
+    
+
+</body>
+</html>

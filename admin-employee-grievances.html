@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Grievances</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #172554;
+        }
+
+        .grievance-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        .grievance-card p {
+            color: #475569;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <button onclick="history.back()">← Back</button>
+
+    <h1 id="pageTitle">Employee Grievances</h1>
+
+    <div id="grievanceList">Loading grievances...</div>
+
+    <script>
+        if (
+            !localStorage.getItem("token") ||
+            localStorage.getItem("role") !== "admin"
+        ) {
+            window.location.replace("index.html");
+        } else {
+            loadEmployeeGrievances();
+        }
+
+        async function loadEmployeeGrievances() {
+            const name = new URLSearchParams(
+                window.location.search
+            ).get("name");
+
+            const list = document.getElementById("grievanceList");
+
+            document.getElementById("pageTitle").textContent =
+                "Grievances of " + (name || "Employee");
+
+            try {
+                const response = await fetch(
+                    "http://localhost:5001/api/complaints",
+                    {
+                        headers: {
+                            Authorization:
+                                "Bearer " + localStorage.getItem("token")
+                        }
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Failed to load grievances");
+                }
+
+                const complaints = await response.json();
+
+                const employeeComplaints = complaints.filter(
+                    complaint => complaint.employeeName === name
+                );
+
+                list.innerHTML = "";
+
+                if (employeeComplaints.length === 0) {
+                    list.textContent =
+                        "No grievances found for this employee.";
+                    return;
+                }
+
+                employeeComplaints.forEach(complaint => {
+                    const card = document.createElement("div");
+                    card.className = "grievance-card";
+
+                    const subject = document.createElement("h3");
+                    subject.textContent =
+                        complaint.subject || "No Subject";
+
+                    const category = document.createElement("p");
+                    category.textContent =
+                        "Category: " + (complaint.category || "N/A");
+
+                    const status = document.createElement("p");
+                    status.textContent =
+                        "Status: " + (complaint.status || "Pending");
+
+                    const description = document.createElement("p");
+                    description.textContent =
+                        "Description: " +
+                        (complaint.description || "N/A");
+
+                    card.appendChild(subject);
+                    card.appendChild(category);
+                    card.appendChild(status);
+                    card.appendChild(description);
+
+                    list.appendChild(card);
+                });
+
+            } catch (error) {
+                console.error(error);
+                list.textContent = "Error loading grievances.";
+            }
+        }
+    </script>
+
+</body>
+</html>
